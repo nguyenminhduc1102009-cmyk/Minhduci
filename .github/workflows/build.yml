@@ -19,11 +19,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Chuẩn bị Android SDK
-        uses: android-actions/setup-android@v3
-
+      # Máy ảo đã có sẵn Android SDK. Bước này chỉ cài thêm platform 34
+      # và build-tools 34.0.0 nếu chưa có.
       - name: Cài platform 34 và build-tools 34.0.0
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+        run: |
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          yes | sudo -E "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "platforms;android-34" "build-tools;34.0.0"
 
       # Zip chưa có gradlew, nên cài Gradle 8.7 (AGP 8.5.2 cần từ 8.7 trở lên)
       - name: Cài Gradle 8.7

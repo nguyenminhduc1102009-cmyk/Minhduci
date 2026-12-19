@@ -13,6 +13,10 @@ jobs:
       - name: Lấy mã nguồn
         uses: actions/checkout@v4
 
+      # Code nằm trong ChongNhinTrom_v38.zip ở thư mục gốc của repo
+      - name: Giải nén mã nguồn
+        run: unzip -o -q ChongNhinTrom_v38.zip
+
       - name: Cài JDK 17
         uses: actions/setup-java@v4
         with:
